@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>基隆三天兩夜行程規劃</title>
+  <style>
+    :root {
+      --bg: #f3f8fb;
+      --card: #ffffff;
+      --primary: #1565c0;
+      --primary-soft: #e3f2fd;
+      --accent: #ff7043;
+      --text: #1f2937;
+      --subtle: #6b7280;
+      --border: #dbe4ee;
+      --shadow: 0 12px 30px rgba(21, 101, 192, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background: linear-gradient(180deg, #eef6fb 0%, #f8fbfd 100%);
+      color: var(--text);
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 48px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(21, 101, 192, 0.95), rgba(3, 169, 244, 0.82));
+      color: #fff;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+    }
+
+    .hero p {
+      margin: 0;
+      line-height: 1.75;
+      max-width: 760px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel,
+    .result-card,
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel {
+      padding: 24px;
+      position: sticky;
+      top: 24px;
+    }
+
+    .panel h2,
+    .results h2 {
+      margin-top: 0;
+      margin-bottom: 16px;
+      font-size: 1.35rem;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .field small {
+      display: block;
+      color: var(--subtle);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    select,
+    input[type="range"] {
+      width: 100%;
+    }
+
+    select {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 1rem;
+      background: #fff;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.95rem;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .range-value {
+      margin-top: 8px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .button-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button.action,
+    button.secondary {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    button.action {
+      background: var(--accent);
+      color: #fff;
+      flex: 1;
+    }
+
+    button.secondary {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .results {
+      display: grid;
+      gap: 20px;
+    }
+
+    .summary-card {
+      padding: 22px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .summary-item {
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .summary-item span {
+      display: block;
+      color: var(--subtle);
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .summary-item strong {
+      font-size: 1rem;
+    }
+
+    .result-card {
+      overflow: hidden;
+    }
+
+    .result-header {
+      padding: 20px 24px;
+      background: linear-gradient(135deg, #f7fbff, #edf6ff);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .result-header h3 {
+      margin: 0 0 10px;
+      font-size: 1.35rem;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .result-body {
+      padding: 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .day-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      background: #fff;
+    }
+
+    .day-card h4 {
+      margin: 0 0 10px;
+      color: var(--primary);
+      font-size: 1.08rem;
+    }
+
+    .day-card ul {
+      margin: 0;
+      padding-left: 20px;
+      line-height: 1.8;
+    }
+
+    .tips {
+      background: #fff8f4;
+      border: 1px solid #ffd7c9;
+      color: #8a3b1f;
+      border-radius: 14px;
+      padding: 16px;
+      line-height: 1.7;
+    }
+
+    .empty {
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--subtle);
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        position: static;
+      }
+
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 20px, 1120px);
+        padding-top: 20px;
+      }
+
+      .hero,
+      .panel,
+      .summary-card,
+      .result-header,
+      .result-body {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <h1>基隆三天兩夜行程規劃器</h1>
+      <p>
+        依照你的旅遊偏好，快速挑選適合的三天兩夜基隆旅行方案。你可以選擇旅遊風格、預算、同行對象與交通方式，畫面會即時推薦不同路線，包含景點、美食、雨備與小提醒。
+      </p>
+    </section>
+
+    <div class="layout">
+      <aside class="panel">
+        <h2>自訂你的行程</h2>
+
+        <div class="field">
+          <label for="travelStyle">旅遊風格</label>
+          <select id="travelStyle">
+            <option value="all">全部都看看</option>
+            <option value="food">美食夜市</option>
+            <option value="nature">海景步道</option>
+            <option value="culture">歷史人文</option>
+            <option value="family">親子輕鬆</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>同行對象</label>
+          <div class="chip-group" id="companions">
+            <button class="chip active" data-group="companion" data-value="all">不限</button>
+            <button class="chip" data-group="companion" data-value="couple">情侶</button>
+            <button class="chip" data-group="companion" data-value="family">家庭</button>
+            <button class="chip" data-group="companion" data-value="friends">朋友</button>
+            <button class="chip" data-group="companion" data-value="solo">一人旅行</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>交通方式</label>
+          <div class="chip-group" id="transportModes">
+            <button class="chip active" data-group="transport" data-value="all">不限</button>
+            <button class="chip" data-group="transport" data-value="train">火車/客運</button>
+            <button class="chip" data-group="transport" data-value="car">開車</button>
+            <button class="chip" data-group="transport" data-value="walk">步行輕旅</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="budget">單人預算上限（元）</label>
+          <input id="budget" type="range" min="1500" max="8000" step="500" value="4000" />
+          <div class="range-value" id="budgetValue">NT$ 4,000</div>
+          <small>預算會影響推薦的住宿與餐飲節奏，為概估值，不含個人購物。</small>
+        </div>
+
+        <div class="button-row">
+          <button class="action" id="generateBtn">產生推薦行程</button>
+          <button class="secondary" id="resetBtn">重設條件</button>
+        </div>
+      </aside>
+
+      <main class="results">
+        <section class="summary-card">
+          <h2>目前推薦重點</h2>
+          <p id="summaryText">選擇條件後，這裡會顯示最適合你的基隆旅遊方向與安排建議。</p>
+          <div class="summary-grid">
+            <div class="summary-item"><span>旅遊基調</span><strong id="sumStyle">綜合探索</strong></div>
+            <div class="summary-item"><span>最佳節奏</span><strong id="sumPace">悠閒中帶景點</strong></div>
+            <div class="summary-item"><span>建議住宿區域</span><strong id="sumStay">基隆市區 / 廟口周邊</strong></div>
+            <div class="summary-item"><span>適合天氣</span><strong id="sumWeather">晴天與微雨皆可</strong></div>
+          </div>
+        </section>
+
+        <section id="resultArea"></section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const itineraries = [
+      {
+        id: "foodie-port",
+        title: "港都美食散策線",
+        style: "food",
+        companions: ["all", "couple", "friends", "solo"],
+        transport: ["all", "train", "walk"],
+        budgetMin: 2000,
+        budgetMax: 4500,
+        pace: "吃喝散步、夜市停留久一點",
+        stay: "廟口夜市 / 基隆火車站周邊",
+        weather: "小雨也適合",
+        tags: ["夜市美食", "港景咖啡", "步行方便"],
+        summary: "適合想把基隆吃透透的人，白天走港邊與老街，晚上主攻廟口與在地海鮮。",
+        tips: "基隆常下雨，建議攜帶輕便雨具；廟口熱門店家可避開 18:00-19:30 尖峰。",
+        days: [
+          {
+            title: "Day 1｜港邊暖身 + 廟口開吃",
+            items: [
+              "抵達基隆後先到飯店寄放行李，步行至基隆城際轉運站周邊覓食。",
+              "下午逛海洋廣場、國門廣場，欣賞港區與郵輪碼頭景色。",
+              "傍晚走訪正濱漁港彩色屋，安排海景咖啡或甜點。",
+              "晚上回到廟口夜市，吃鼎邊趖、天婦羅、泡泡冰與營養三明治。"
+            ]
+          },
+          {
+            title: "Day 2｜市場美食 + 海鮮料理",
+            items: [
+              "早餐到孝三路一帶找在地早餐、咖哩麵或蔥油餅。",
+              "白天可逛崁仔頂魚市周邊、委託行街區感受在地生活。",
+              "下午安排和平島公園，邊看海蝕地景邊輕鬆散步。",
+              "晚餐選擇海鮮熱炒或漁港餐廳，夜晚再回市區補甜點。"
+            ]
+          },
+          {
+            title: "Day 3｜伴手禮採買 + 輕鬆返程",
+            items: [
+              "早上到中正公園或附近咖啡館放慢步調。",
+              "中午前採買李鵠餅店、連珍糕餅等伴手禮。",
+              "最後回廟口補吃想再回訪的小吃，再搭車返程。"
+            ]
+          }
+        ]
+      },
+      {
+        id: "nature-coast",
+        title: "海景步道療癒線",
+        style: "nature",
+        companions: ["all", "couple", "friends", "solo"],
+        transport: ["all", "car", "train"],
+        budgetMin: 2500,
+        budgetMax: 5500,
+        pace: "看海、拍照、步道輕健行",
+        stay: "八斗子 / 潮境 / 基隆市區",
+        weather: "晴天最佳",
+        tags: ["濱海步道", "攝影景點", "療癒放空"],
+        summary: "鎖定八斗子、潮境與和平島一帶，把基隆的海岸風景完整收進三天兩夜。",
+        tips: "若風浪較大，步道與海邊停留時間可縮短，並預留室內景點如海科館作為雨備。",
+        days: [
+          {
+            title: "Day 1｜潮境公園 + 望海巷",
+            items: [
+              "抵達後先前往潮境公園，沿著海景步道散步拍照。",
+              "午餐安排八斗子海鮮或簡餐，下午走望海巷跨海景觀橋。",
+              "傍晚看潮境夕陽，夜晚回市區住宿並吃廟口夜市。"
+            ]
+          },
+          {
+            title: "Day 2｜和平島地景 + 正濱漁港",
+            items: [
+              "早上到和平島公園，欣賞豆腐岩、海蝕平台等特殊地貌。",
+              "中午在正濱漁港附近用餐，順遊彩色屋與港邊小店。",
+              "下午可去阿根納造船廠遺構外圍拍照，傍晚找海景咖啡館休息。"
+            ]
+          },
+          {
+            title: "Day 3｜忘憂谷或海科館收尾",
+            items: [
+              "晴天可選忘憂谷步道，俯瞰山海交會景色。",
+              "若遇雨則改國立海洋科技博物館，走室內展館更舒適。",
+              "中午簡單用餐後返程。"
+            ]
+          }
+        ]
+      },
+      {
+        id: "culture-heritage",
+        title: "歷史人文慢遊線",
+        style: "culture",
+        companions: ["all", "couple", "friends", "solo"],
+        transport: ["all", "train", "walk", "car"],
+        budgetMin: 1800,
+        budgetMax: 4200,
+        pace: "老街漫遊、看建築、輕鬆移動",
+        stay: "基隆車站 / 市區舊城區",
+        weather: "陰天也很適合",
+        tags: ["老街", "歷史建築", "文化散步"],
+        summary: "從港口發展、舊城街區到砲台遺跡，適合喜歡看城市故事與建築風景的人。",
+        tips: "部分歷史街區路面較舊，建議穿好走的鞋；若想深入導覽，可預先查詢地方走讀活動。",
+        days: [
+          {
+            title: "Day 1｜基隆港與舊城散步",
+            items: [
+              "先走海洋廣場、港邊步道認識基隆港的城市節奏。",
+              "接著逛委託行街區、孝一路與附近巷弄，感受老城氛圍。",
+              "晚上到廟口夜市，邊吃邊感受基隆最具代表性的夜生活。"
+            ]
+          },
+          {
+            title: "Day 2｜中正公園 + 砲台遺跡",
+            items: [
+              "上午到中正公園看城市高點景觀與大佛。",
+              "下午安排白米甕砲台或二沙灣砲台，感受軍事歷史脈絡。",
+              "晚上可找一家老宅咖啡廳，安排較靜態的行程。"
+            ]
+          },
+          {
+            title: "Day 3｜文化收尾與伴手禮",
+            items: [
+              "早餐後再走一次喜歡的街區，補拍照或補逛小店。",
+              "採買在地糕餅、海產乾貨等伴手禮後返程。"
+            ]
+          }
+        ]
+      },
+      {
+        id: "family-fun",
+        title: "親子輕鬆放電線",
+        style: "family",
+        companions: ["all", "family"],
+        transport: ["all", "car", "train"],
+        budgetMin: 3000,
+        budgetMax: 8000,
+        pace: "景點密度適中、保留休息時間",
+        stay: "八斗子 / 海科館周邊 / 市區",
+        weather: "雨天可調整",
+        tags: ["親子友善", "室內備案", "輕鬆移動"],
+        summary: "包含海科館、和平島與港邊散步，適合有小孩或想玩得更輕鬆的家庭。",
+        tips: "建議把午休或下午茶時間排進行程，若帶小小孩可優先選擇計程車或自駕移動。",
+        days: [
+          {
+            title: "Day 1｜海科館探索日",
+            items: [
+              "抵達基隆後前往國立海洋科技博物館，安排半天以上的室內探索。",
+              "館內用餐或前往八斗子周邊餐廳，下午可搭配潮境公園放風。",
+              "晚上回市區住宿，晚餐選擇適合家庭的餐廳或夜市簡單吃。"
+            ]
+          },
+          {
+            title: "Day 2｜和平島 + 正濱漁港",
+            items: [
+              "上午到和平島公園看海、走平坦步道。",
+              "中午前往正濱漁港用餐拍照，下午安排甜點或提早回飯店休息。",
+              "若小朋友體力足夠，傍晚可再到海洋廣場散步。"
+            ]
+          },
+          {
+            title: "Day 3｜港邊散步輕鬆回家",
+            items: [
+              "早餐後到海洋廣場、基隆車站周邊散步。",
+              "採買伴手禮、簡單用餐後返程，避免安排太滿。"
+            ]
+          }
+        ]
+      }
+    ];
+
+    const state = {
+      style: "all",
+      companion: "all",
+      transport: "all",
+      budget: 4000
+    };
+
+    const travelStyle = document.getElementById("travelStyle");
+    const budget = document.getElementById("budget");
+    const budgetValue = document.getElementById("budgetValue");
+    const resultArea = document.getElementById("resultArea");
+    const summaryText = document.getElementById("summaryText");
+    const sumStyle = document.getElementById("sumStyle");
+    const sumPace = document.getElementById("sumPace");
+    const sumStay = document.getElementById("sumStay");
+    const sumWeather = document.getElementById("sumWeather");
+
+    function formatCurrency(value) {
+      return `NT$ ${Number(value).toLocaleString("zh-TW")}`;
+    }
+
+    function setChipSelection(group, value) {
+      document.querySelectorAll(`[data-group="${group}"]`).forEach((chip) => {
+        chip.classList.toggle("active", chip.dataset.value === value);
+      });
+      state[group] = value;
+    }
+
+    function getStyleLabel(style) {
+      return {
+        all: "綜合探索",
+        food: "美食夜市",
+        nature: "海景步道",
+        culture: "歷史人文",
+        family: "親子輕鬆"
+      }[style] || "綜合探索";
+    }
+
+    function filterItineraries() {
+      return itineraries.filter((item) => {
+        const styleMatch = state.style === "all" || item.style === state.style;
+        const companionMatch = state.companion === "all" || item.companions.includes(state.companion);
+        const transportMatch = state.transport === "all" || item.transport.includes(state.transport);
+        const budgetMatch = state.budget >= item.budgetMin && state.budget <= item.budgetMax;
+        return styleMatch && companionMatch && transportMatch && budgetMatch;
+      });
+    }
+
+    function renderSummary(list) {
+      if (list.length === 0) {
+        summaryText.textContent = "目前條件下沒有完全符合的行程，建議放寬預算或改成『全部都看看』來取得更多推薦。";
+        sumStyle.textContent = getStyleLabel(state.style);
+        sumPace.textContent = "可放寬條件後重試";
+        sumStay.textContent = "依條件調整中";
+        sumWeather.textContent = "建議保留雨備";
+        return;
+      }
+
+      const top = list[0];
+      summaryText.textContent = `${top.summary} 目前依你的條件，最推薦先以「${top.title}」作為主方案。`;
+      sumStyle.textContent = getStyleLabel(state.style);
+      sumPace.textContent = top.pace;
+      sumStay.textContent = top.stay;
+      sumWeather.textContent = top.weather;
+    }
+
+    function renderResults() {
+      const matches = filterItineraries();
+      renderSummary(matches);
+
+      if (matches.length === 0) {
+        resultArea.innerHTML = `
+          <div class="empty">
+            <h3>目前沒有完全符合的方案</h3>
+            <p>你可以提高預算、放寬交通方式，或改選其他旅遊風格。</p>
+          </div>
+        `;
+        return;
+      }
+
+      resultArea.innerHTML = matches.map((item) => `
+        <article class="result-card">
+          <div class="result-header">
+            <h3>${item.title}</h3>
+            <div class="meta">
+              ${item.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}
+              <span class="tag">預算約 ${formatCurrency(item.budgetMin)} - ${formatCurrency(item.budgetMax)}</span>
+            </div>
+          </div>
+          <div class="result-body">
+            ${item.days.map((day) => `
+              <section class="day-card">
+                <h4>${day.title}</h4>
+                <ul>
+                  ${day.items.map((line) => `<li>${line}</li>`).join("")}
+                </ul>
+              </section>
+            `).join("")}
+            <div class="tips"><strong>旅遊小提醒：</strong>${item.tips}</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    travelStyle.addEventListener("change", (event) => {
+      state.style = event.target.value;
+      renderResults();
+    });
+
+    budget.addEventListener("input", (event) => {
+      state.budget = Number(event.target.value);
+      budgetValue.textContent = formatCurrency(state.budget);
+      renderResults();
+    });
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        setChipSelection(chip.dataset.group, chip.dataset.value);
+        renderResults();
+      });
+    });
+
+    document.getElementById("generateBtn").addEventListener("click", renderResults);
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state.style = "all";
+      state.companion = "all";
+      state.transport = "all";
+      state.budget = 4000;
+      travelStyle.value = "all";
+      budget.value = 4000;
+      budgetValue.textContent = formatCurrency(4000);
+      setChipSelection("companion", "all");
+      setChipSelection("transport", "all");
+      renderResults();
+    });
+
+    budgetValue.textContent = formatCurrency(state.budget);
+    renderResults();
+  </script>
+</body>
+</html>
